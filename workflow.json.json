@@ -1,0 +1,162 @@
+{
+  "name": "Training Session Email Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "93e30567-fd0e-4edb-957a-a7bb9784331b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "727d71b8-e07d-4b4b-815e-1e3a11781c51",
+              "name": "name",
+              "value": "HARINI SRI S",
+              "type": "string"
+            },
+            {
+              "id": "64577838-0caa-43d1-84f1-b5b04b0407c2",
+              "name": "department",
+              "value": "AI & DS",
+              "type": "string"
+            },
+            {
+              "id": "3a3b01d4-e354-48a7-8a71-d900bb39baa8",
+              "name": "college",
+              "value": "VCET",
+              "type": "string"
+            },
+            {
+              "id": "58ad4ede-eba1-499d-a97a-ff6859b39d26",
+              "name": "session_details",
+              "value": "4 days training details",
+              "type": "string"
+            },
+            {
+              "id": "fa63374b-bbbb-4fd8-93e2-73aaf67d9357",
+              "name": "github_url",
+              "value": "GitHub repository link",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4b565419-1e06-4b4c-9f57-3668ed1f3633",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/Harinisri161/n8n-training-automation/main/Vadivelu%20meme%20with%20hanging%20knives%20meme.png.png",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "38a65553-4acf-4d28-8dae-bffe8392d395",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "sendTo": "harinisris127@gmail.com",
+        "subject": "4 Days Training Session Report",
+        "emailType": "text",
+        "message": "Dear Sir/Madam,  I am Harini Sri S from the Department of AI & DS, Velalar College of Engineering and Technology.  This is my four-day training session submission using the n8n email automation workflow.  I have attached my meme to this email.  GitHub Repository: https://github.com/Harinisri161/n8n-training-automation  Thank you for the valuable training and guidance.  Regards, Harini Sri S AI & DS, VCET",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "4f8edc67-d3d0-4f55-9cf4-04009541c1aa",
+      "name": "Send a message",
+      "webhookId": "0bd4e38a-5e05-4f73-bb3d-b00b4d649883",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9Go5AUeYAwWDl9Fg",
+          "name": "Gmail account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8945db23-7608-4d60-9943-b4f30438836d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f75f501354e5bb052ce7128bf932c966b09a91296faa7b7d4f610b345e3e5a88"
+  },
+  "nodeGroups": [],
+  "id": "66336R0Xs68FLLTD",
+  "tags": []
+}
