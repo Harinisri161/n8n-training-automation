@@ -1,33 +1,469 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Harini Sri's automation training portfolio and n8n project documentation.">
-<title>Harini Sri | Automation Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harini Sri | AI Training Portfolio</title>
+
 <style>
-:root{--bg:#f6f5f1;--ink:#1b2629;--muted:#516568;--accent:#087c70;--paper:#fff;--line:#dce4df;--orange:#e85f36}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-a{color:var(--accent)}a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}header{max-width:1100px;margin:auto;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}header b{font-size:19px;letter-spacing:-.6px}nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px;font-weight:650;color:var(--muted)}main{max-width:1100px;margin:auto;padding:0 26px 60px}.hero{background:#142e2d;color:#fff;border-radius:24px;padding:clamp(26px,6vw,66px);display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:32px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:#8de3cf;margin:0 0 14px}h1{font-size:clamp(37px,6vw,75px);line-height:1.06;letter-spacing:-.055em;margin:0 0 20px}.hero p:not(.eyebrow){max-width:580px;color:#d0e0dd}.button{display:inline-block;background:#99e8d5;color:#102e2b;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:750;margin:9px 6px 0 0}.button.secondary{background:transparent;color:#fff;border:1px solid #658681}.diagram{background:#244541;border:1px solid #41645d;border-radius:18px;padding:22px;display:grid;gap:10px}.node{background:#f3faf7;color:#213630;border-radius:9px;padding:13px 14px;font-weight:700;font-size:14px}.arrow{text-align:center;color:#99e8d5;line-height:1;font-size:20px}.section{padding-top:55px}.section h2{font-size:clamp(25px,4vw,38px);line-height:1.18;letter-spacing:-.035em;margin:0 0 12px}.section>p{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:23px}.panel h3{margin:0 0 8px;font-size:20px}.panel p{margin:0;color:var(--muted)}.small-label{color:var(--accent);font-size:13px;font-weight:750;margin:0 0 8px}.tools{display:flex;flex-wrap:wrap;gap:8px}.tools span{border:1px solid #b9d8cf;background:#eaf5ef;border-radius:20px;padding:6px 12px;font-size:14px;font-weight:650}.project{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.project img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}.project h3{margin-top:0}.project ul{padding-left:21px}.project a{font-weight:700}.status{display:inline-block;color:#076d54;background:#e3f5ed;border-radius:30px;padding:4px 11px;font-size:13px;font-weight:750}.note{border-left:3px solid var(--orange);padding:9px 14px;background:#fff5eb;border-radius:0 7px 7px 0;color:#6e4934}footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}@media(max-width:720px){.hero,.project,.grid{grid-template-columns:1fr}nav{gap:13px}.hero{gap:20px}.diagram{padding:15px}main,header{padding-left:16px;padding-right:16px}.section{padding-top:38px}}
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #f1f5f9;
+    line-height: 1.7;
+}
+
+nav {
+    background: #111827;
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 10px;
+    display: inline-block;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+header {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #172554, #0f172a);
+}
+
+header h1 {
+    font-size: 48px;
+    margin: 0;
+    color: #38bdf8;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+section {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+}
+
+h2 {
+    color: #38bdf8;
+    font-size: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+}
+
+.card h3 {
+    color: #7dd3fc;
+    margin-top: 0;
+}
+
+.date {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.button {
+    display: inline-block;
+    background: #38bdf8;
+    color: #0f172a;
+    padding: 12px 22px;
+    margin: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.button:hover {
+    background: #7dd3fc;
+}
+
+.workflow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 25px;
+}
+
+.node {
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.meme {
+    max-width: 600px;
+    display: block;
+    margin: 20px auto;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #111827;
+    color: #94a3b8;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 32px;
+    }
+
+    .workflow {
+        flex-direction: column;
+    }
+}
 </style>
 </head>
+
 <body>
-<header><b>Harini Sri</b><nav aria-label="Main navigation"><a href="#about">About</a><a href="#blog">Training Blog</a><a href="#project">Project</a><a href="https://github.com/Harinisri161/n8n-training-automation">GitHub</a></nav></header>
-<main>
-<section class="hero">
-<div><p class="eyebrow">AI &amp; Data Science · Student portfolio</p><h1>Learning to automate, one workflow at a time.</h1><p>I’m Harini Sri S, an AI &amp; Data Science student at Velalar College of Engineering and Technology. This portfolio documents my practical learning in workflow automation.</p><a class="button" href="#project">Explore my project</a><a class="button secondary" href="#blog">Read training blog</a></div>
-<div class="diagram" aria-label="Email automation workflow"><div class="node">01 &nbsp; Manual Trigger</div><div class="arrow" aria-hidden="true">↓</div><div class="node">02 &nbsp; Edit Fields</div><div class="arrow" aria-hidden="true">↓</div><div class="node">03 &nbsp; HTTP Request</div><div class="arrow" aria-hidden="true">↓</div><div class="node">04 &nbsp; Gmail</div></div>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#training">Training Blog</a>
+    <a href="#practical">Practicals</a>
+    <a href="#project">Project</a>
+    <a href="#screenshots">Screenshots</a>
+</nav>
+
+<header>
+    <h1>Harini Sri S</h1>
+    <h3>AI & Data Science Student</h3>
+
+    <p>Velalar College of Engineering and Technology</p>
+
+    <p>AI | Agentic AI | n8n Automation | RAG | MCP</p>
+
+    <a class="button" href="#training">Explore My Training</a>
+
+    <a class="button"
+       href="https://github.com/Harinisri161"
+       target="_blank" rel="noopener">
+       GitHub Profile
+    </a>
+</header>
+
+<section id="about">
+
+    <h2>About Me</h2>
+
+    <div class="card">
+        <p>
+            I am Harini Sri S, a B.Tech Artificial Intelligence
+            and Data Science student passionate about AI agents,
+            intelligent automation and developing practical
+            technology solutions.
+        </p>
+
+        <p>
+            This portfolio documents my four-day AI and
+            Automation training experience.
+        </p>
+    </div>
+
 </section>
-<section id="about" class="section"><h2>About me</h2><p>I am interested in artificial intelligence, data science and building practical automation solutions. I enjoy turning repetitive manual tasks into structured workflows.</p><div class="tools"><span>n8n</span><span>GitHub</span><span>GitHub Pages</span><span>HTTP Request</span><span>Gmail</span></div></section>
-<section id="blog" class="section"><h2>Four-day training blog</h2><p>My training journal is being updated with the exact session notes.</p><div class="grid">
-<article class="panel"><div class="small-label">Day 1</div><h3>Session notes</h3><p>To be updated with the actual topics and activities.</p></article>
-<article class="panel"><div class="small-label">Day 2</div><h3>Session notes</h3><p>To be updated with the actual topics and activities.</p></article>
-<article class="panel"><div class="small-label">Day 3</div><h3>Session notes</h3><p>To be updated with the actual topics and activities.</p></article>
-<article class="panel"><div class="small-label">Day 4</div><h3>Session notes</h3><p>To be updated with the actual topics and activities.</p></article>
-</div></section>
-<section id="project" class="section"><h2>Training project</h2><p>An n8n workflow to send a training submission email with a meme attachment.</p><div class="project"><article class="panel"><span class="status">Email test successful</span><h3>Training Session Email Automation</h3><ul><li>Set personal and session information.</li><li>Retrieve a meme image from GitHub using HTTP Request.</li><li>Send an email with the image attached using Gmail.</li><li>Export a reusable workflow without personal credentials.</li></ul><a href="https://github.com/Harinisri161/n8n-training-automation">View repository ↗</a><br><a href="./workflow.json" download>Download workflow JSON ↓</a></article><article class="panel"><h3>My Tamil tech meme</h3><img src="./Vadivelu%20meme%20with%20hanging%20knives%20meme.png.png" alt="Tamil comedy meme about training tasks" loading="lazy"></article></div></section>
-<section class="section"><h2>What I learned</h2><div class="grid"><article class="panel"><h3>Workflow design</h3><p>Connect nodes in a sequence and test the output at each stage.</p></article><article class="panel"><h3>Email automation</h3><p>Configure Gmail credentials and attach binary files to messages.</p></article><article class="panel"><h3>Version control</h3><p>Store project files and share a reusable workflow through GitHub.</p></article><article class="panel"><h3>Secure sharing</h3><p>Remove personal recipient information and credential references before publishing a workflow.</p></article></div></section>
-<footer><span>Harini Sri S · AI &amp; DS · VCET</span><a href="https://github.com/Harinisri161">GitHub profile</a></footer>
-</main>
+
+<section id="training">
+
+    <h2>Four-Day Training Blog</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <p class="date">21 December 2026</p>
+            <h3>Day 1 - AI Foundations</h3>
+
+            <ul>
+                <li>Artificial Intelligence</li>
+                <li>Machine Learning and Deep Learning</li>
+                <li>Generative AI</li>
+                <li>Regression and Classification</li>
+                <li>Object Detection and Segmentation</li>
+                <li>Large Language Models</li>
+                <li>Transformers and Attention Mechanism</li>
+                <li>AI Agents and Agentic AI</li>
+                <li>RAG and Agentic RAG</li>
+                <li>Forward Deployed Engineer</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <p class="date">22 December 2026</p>
+            <h3>Day 2 - n8n Automation</h3>
+
+            <ul>
+                <li>Introduction to n8n</li>
+                <li>REST API and HTTP Methods</li>
+                <li>Model Context Protocol</li>
+                <li>Gmail Integration</li>
+                <li>Webhooks</li>
+                <li>Persistent Database</li>
+                <li>HTTP Request</li>
+                <li>Data Tables</li>
+                <li>AI Agents and Simple Memory</li>
+                <li>Session Management</li>
+                <li>Output Validation</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <p class="date">23 December 2026</p>
+            <h3>Day 3 - RAG and GitHub</h3>
+
+            <ul>
+                <li>Vector Databases</li>
+                <li>ChromaDB</li>
+                <li>Qdrant</li>
+                <li>Ollama</li>
+                <li>GitHub Repositories</li>
+                <li>GitHub Pages</li>
+                <li>Blog and Portfolio Development</li>
+                <li>Workflow JSON Export</li>
+                <li>README Documentation</li>
+                <li>Pull Requests</li>
+                <li>Introduction to Docker</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <p class="date">24 December 2026</p>
+            <h3>Day 4 - Advanced AI Tools</h3>
+
+            <ul>
+                <li>Custom MCP Servers</li>
+                <li>Multi-Agent Systems</li>
+                <li>OpenClaw</li>
+                <li>n8n and Langfuse</li>
+                <li>Promptfoo</li>
+                <li>MCP Inspector</li>
+                <li>AI Workflow Evaluation</li>
+                <li>External Tool Integration</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="practical">
+
+    <h2>Hands-on Practical Workflows</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>EventSphere AI - Team 2</h3>
+            <p>
+                Smart College Event and Hackathon Management
+                System using multi-agent workflows.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Basic n8n Workflow</h3>
+            <p>
+                Explored Gmail, Webhooks, Data Tables,
+                HTTP Request and AI Agent integration.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Basic LLM Chain</h3>
+            <p>
+                Explored Gemini, structured output parsing,
+                HTML generation and file conversion.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Student Research Assistant</h3>
+            <p>
+                AI-powered student assistant using Gemini,
+                Simple Memory and HTTP Request tools.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Agentic RAG</h3>
+            <p>
+                PDF upload, document extraction, Gemini
+                embeddings and vector store integration.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>RAG Retrieval Workflow</h3>
+            <p>
+                Explored document retrieval and question
+                answering using a college handbook.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>MCP Client Demo</h3>
+            <p>
+                AI Agent connected with OpenAI Chat Model,
+                Simple Memory and MCP Client tools.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Custom MCP Server</h3>
+            <p>
+                Explored MCP Server Trigger integration
+                with a Calculator tool.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="project">
+
+    <h2>Final Project - Email Automation</h2>
+
+    <div class="card">
+
+        <h3>Training Session Email Automation</h3>
+
+        <p>
+            An n8n workflow designed to automate email
+            submission with training details and a meme
+            attachment.
+        </p>
+
+        <div class="workflow">
+
+            <div class="node">Manual Trigger</div>
+
+            <span>→</span>
+
+            <div class="node">Edit Fields</div>
+
+            <span>→</span>
+
+            <div class="node">HTTP Request</div>
+
+            <span>→</span>
+
+            <div class="node">Gmail</div>
+
+        </div>
+
+        <p style="color: #4ade80;">
+            ✓ Email Automation Successfully Tested
+        </p>
+
+        <a class="button"
+           href="https://github.com/Harinisri161/n8n-training-automation"
+           target="_blank" rel="noopener">
+           GitHub Repository
+        </a>
+
+        <a class="button" href="./workflow.json" download>
+            Download Workflow
+        </a>
+
+    </div>
+
+</section>
+
+<section id="screenshots">
+
+    <h2>Project Screenshots</h2>
+
+    <div class="card">
+
+        <h3>Complete Workflow</h3>
+        <img src="./workflow.png" alt="n8n workflow">
+
+        <h3>Successful Execution</h3>
+        <img src="./execution.png" alt="Successful execution">
+
+        <h3>Received Email</h3>
+        <img src="./email-result.png" alt="Email output">
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>My Tamil Meme</h2>
+
+    <div class="card">
+
+        <img class="meme"
+             src="./Vadivelu%20meme%20with%20hanging%20knives%20meme.png.png"
+             alt="Tamil training meme">
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Learning Outcomes</h2>
+
+    <div class="card">
+
+        <ul>
+            <li>Understanding AI and Agentic AI concepts.</li>
+            <li>Designing node-based automation workflows.</li>
+            <li>Exploring API and MCP integration.</li>
+            <li>Understanding RAG-based document retrieval.</li>
+            <li>Exploring multi-agent systems.</li>
+            <li>Creating automated emails with attachments.</li>
+            <li>Publishing portfolios using GitHub Pages.</li>
+            <li>Managing GitHub branches and Pull Requests.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>Developed by Harini Sri S</p>
+
+    <p>B.Tech AI & DS | VCET</p>
+
+    <p>AI and Automation Training Portfolio | 2026</p>
+
+</footer>
+
 </body>
 </html>
