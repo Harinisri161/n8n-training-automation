@@ -32,3 +32,19 @@ https://harinisri161.github.io/n8n-training-automation/
 Harini Sri S
 B.Tech AI & DS
 Velalar College of Engineering and Technology
+## Project Screenshots
+
+### Workflow
+![Workflow](workflow.png)
+
+### Successful Execution
+![Execution](execution.png)
+
+### Email Result
+![Email Result](email-result.png)
+
+## Future Enhancements
+- Scheduled email automation
+- Multiple recipient support
+- Dynamic training report generation
+- Docker-based self-hosting
